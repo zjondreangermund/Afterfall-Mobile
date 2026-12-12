@@ -1,0 +1,2 @@
+# v0.3 visual pass
+Required Grab3D Space Marine rigged GLB (CC0; https://grab3d.com/models/characters/space-marine/). Existing cartoon character is not used by the new renderer and deployment is gated on loading the detailed model. The model is downloaded during install and restored at runtime if missing. Existing enemy models remain stylized and are darkened as an interim step. Environment detail is procedural and non-colliding, not a photogrammetry asset pack. No paid generation service. Mobile visual QA and two-hand IK still required.
