@@ -1,9 +1,13 @@
 {
   "name": "afterzone-web",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "postinstall": "node prepare-assets.js"
+  },
+  "dependencies": {
+    "three": "0.180.0"
   },
   "engines": {
     "node": ">=20"
