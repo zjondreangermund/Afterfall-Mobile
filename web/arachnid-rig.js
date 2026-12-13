@@ -24,7 +24,7 @@ export function makeArachnid(source){
   const near=segments.map(s=>{delta.copy(s.z).sub(s.a);const t=T.MathUtils.clamp(projection.copy(point).sub(s.a).dot(delta)/delta.lengthSq(),0,1);projection.copy(s.a).addScaledVector(delta,t);return {s,dist:point.distanceToSquared(projection)};}).sort((a,b)=>a.dist-b.dist);
   const first=near[0],second=near.find(n=>n!==first&&n.s.l===first.s.l),blend=1/(1+Math.exp(-(second.dist-first.dist)*100));idx[i*4]=first.s.b.userData.index;weights[i*4]=blend;idx[i*4+1]=second.s.b.userData.index;weights[i*4+1]=1-blend;
  }
- geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(idx,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));const mesh=new T.SkinnedMesh(geo,source.material);mesh.castShadow=true;mesh.receiveShadow=true;actor.add(mesh);actor.updateMatrixWorld(true);mesh.bind(new T.Skeleton(bones));mesh.frustumCulled=false;
+ geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(idx,4));geo.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));const mesh=new T.SkinnedMesh(geo,source.material);mesh.castShadow=false;mesh.receiveShadow=true;actor.add(mesh);actor.updateMatrixWorld(true);mesh.bind(new T.Skeleton(bones));mesh.frustumCulled=false;
  const rest=bones.map(b=>b.quaternion.clone());let lastTravel=0;
  return {actor,legs,mesh,update(state={},dt=0){
   bones.forEach((b,i)=>b.quaternion.copy(rest[i]));const raise=state.bodyRaise||0;body.position.y=.51+raise*.25;body.rotation.x=state.state==='crouch'?.10:state.state==='jump'?-.12:0;actor.updateMatrixWorld(true);
