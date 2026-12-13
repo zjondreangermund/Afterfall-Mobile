@@ -50,5 +50,5 @@ for o in J['loot']+J['enemies']:
  n=min(seen,key=lambda n:(n[0]/2-o['x'])**2+(n[1]/2-o['z'])**2);o['x'],o['z']=n[0]/2,n[1]/2
 assert (0,-80) in seen,'Extraction disconnected'
 path.write_text('window.AZ_JUNGLE='+json.dumps(J,separators=(',',':'))+';\n')
-pathlib.Path('web/JUNGLE-QA.json').write_text(json.dumps({'version':'0.6.0','mapMeters':[90,90],'models':len(J['assets'])+6,'assetColliderRuns':len(blocks),'reachableGridCells':len(seen),'allLootReachable':True,'extractionReachable':True,'playerRadius':.35},indent=2)+'\n')
+pathlib.Path('web/JUNGLE-QA.json').write_text(json.dumps({'version':'0.7.0','mapMeters':[90,90],'models':len(J['assets'])+6,'assetColliderRuns':len(blocks),'reachableGridCells':len(seen),'allLootReachable':True,'extractionReachable':True,'playerRadius':.35},indent=2)+'\n')
 print('Shared model collision:',len(blocks),'runs;',len(seen),'reachable cells')

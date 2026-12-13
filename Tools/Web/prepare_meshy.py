@@ -4,16 +4,19 @@ The source uploads are retained unchanged; output paths are repo relative.
 """
 import bpy, numpy as np, os, sys, json, hashlib
 src=os.path.abspath(sys.argv[sys.argv.index('--')+1]);out=os.path.abspath('web/assets/meshy');os.makedirs(out,exist_ok=True)
-items=[('Frontier_Operative','frontier-operative',24000,'character'),('Rugged_Vanguard','rugged-vanguard',24000,'character'),('Jungle_Stone_Arch','jungle-stone-arch',36000,'stone'),('Overgrown_Research_Facility','research-facility',60000,'facility'),('Ancient_Jungle_Sentinel','ancient-sentinel',55000,'tree'),('Muddy_Jungle_Trail','muddy-trail',32000,'trail'),('Ironclad_Arachnid','ironclad-arachnid',26000,'robot'),('Iron_Wasp_Gunship','iron-wasp-gunship',30000,'drone'),('Iron_Viper_Carbine','iron-viper-carbine',15000,'weapon')]
+items=[('Frontier_Operative','frontier-operative',24000,'character'),('Rugged_Vanguard','rugged-vanguard',24000,'character'),('Jungle_Stone_Arch','jungle-stone-arch',110000,'stone'),('Overgrown_Research_Facility','research-facility',180000,'facility'),('Ancient_Jungle_Sentinel','ancient-sentinel',120000,'tree'),('Muddy_Jungle_Trail','muddy-trail',80000,'trail'),('Ironclad_Arachnid','ironclad-arachnid',50000,'robot'),('Iron_Wasp_Gunship','iron-wasp-gunship',30000,'drone'),('Iron_Viper_Carbine','iron-viper-carbine',15000,'weapon')]
 def rgb(h):return np.array([int(h[i:i+2],16)/255 for i in (0,2,4)])**2.2
 report=[]
+if '--environment-only' in sys.argv:items=[i for i in items if i[3] in ('stone','facility','tree','trail','robot')]
 if '--characters-only' in sys.argv:items=[i for i in items if i[3]=='character']
 for key,slug,target,kind in items:
  bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
  p=os.path.join(src,'Meshy_AI_'+key+'_20261213_generate.glb');bpy.ops.import_scene.gltf(filepath=p)
  o=next(o for o in bpy.context.selected_objects if o.type=='MESH');bpy.context.view_layer.objects.active=o
  before=len(o.data.polygons);mod=o.modifiers.new('Mobile silhouette','DECIMATE');mod.ratio=min(1,target/max(1,before));bpy.ops.object.modifier_apply(modifier=mod.name)
- m=o.data;n=len(m.vertices);a=np.empty(n*3,dtype=np.float32);m.vertices.foreach_get('co',a);a=a.reshape((-1,3));lo=a.min(0);hi=a.max(0);v=(a-lo)/(hi-lo);x=v[:,0];y=v[:,2];z=v[:,1]
+ m=o.data
+ for poly in m.polygons:poly.use_smooth=True
+ n=len(m.vertices);a=np.empty(n*3,dtype=np.float32);m.vertices.foreach_get('co',a);a=a.reshape((-1,3));lo=a.min(0);hi=a.max(0);v=(a-lo)/(hi-lo);x=v[:,0];y=v[:,2];z=v[:,1]
  normals=np.empty(n*3,dtype=np.float32);m.vertices.foreach_get('normal',normals);normals=normals.reshape((-1,3));up=normals[:,2]
  noise=(np.sin(a[:,0]*89+np.sin(a[:,1]*19)*3)*np.cos(a[:,2]*53)+np.sin(a[:,1]*43+a[:,2]*27))*.04
  c=np.tile(rgb('666b60'),(n,1));metal=.0;rough=.88
@@ -39,6 +42,6 @@ for key,slug,target,kind in items:
  report.append({'id':slug,'source':os.path.basename(p),'sha256':hashlib.sha256(open(p,'rb').read()).hexdigest(),'sourceBytes':os.path.getsize(p),'triangles':len(m.polygons),'sourceTriangles':before,'palette':kind})
  print('PREPARED',slug,len(m.polygons),flush=True)
 manifest=os.path.join(out,'manifest.json')
-if '--characters-only' in sys.argv and os.path.exists(manifest):
+if ('--characters-only' in sys.argv or '--environment-only' in sys.argv) and os.path.exists(manifest):
  old=json.load(open(manifest));updates={r['id']:r for r in report};report=[updates.get(r['id'],r) for r in old]
 open(manifest,'w').write(json.dumps(report,indent=2)+'\n')

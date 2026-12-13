@@ -1,0 +1,13 @@
+# Verdant Pass 0.7 — walking arachnids and environment clarity
+
+Ground arachnids no longer inherit the old Ticker placeholder's continual sine bounce. Their six legs are attached to a procedural skeleton with two-joint IK, alternating tripods, bent knees, planted stance feet and swing-foot lift. Gait follows actual distance moved; a blocked enemy stops stepping. The raised alert body keeps the feet planted. Airborne legs tuck for the attack.
+
+Behaviour is gameplay driven: grounded patrol → stationary alert/target tracking and body rise → optional grounded stalk if outside jump range → stationary crouch → a 0.62 second arc to a fixed landing point → grounded recovery. Alert requires uninterrupted line of sight. Losing sight during alert or charge cancels the attack. Damage is only possible during the descending contact window, once per jump. Maximum jump distance is 6 m. A target can dodge the fixed landing point. Gunships retain controlled hovering and ranged behaviour. Movement uses short collision substeps to prevent jump movement from skipping thin obstacles.
+
+Visual changes: the arch, facility, trail, sentinel and arachnid retain substantially more geometry and use smooth normals. Supplied sentinel-tree derivatives replace the rounded broadleaf canopies; shared 13,758 / 3,374 triangle forest LODs switch at 22 m. Smaller ground ferns reduce foreground obstruction. World-space surface grain adds detail without UVs. Directional/contact shadows, a sky gradient, environment reflections and antialiasing improve light and edge definition. This remains a stylized prototype using untextured generated source meshes, not final authored PBR art.
+
+The camera now sweeps rays against the actual uploaded environment geometry, including roofs and overhead arches. BVH acceleration bounds the cost. Existing movement colliders continue handling player and enemy movement.
+
+Validation: ten automated checks cover hosted model completeness, route reachability, human poses and save/extraction logic, the arachnid state sequence, cancellation when sight is lost, six articulated legs/planting/tucking, camera ceiling clearance and forest LOD triangle limits and HTTP availability of the BVH runtime. Coloured meshes and arachnid poses were inspected with Blender CPU renders. The available preview browser has no working WebGL context, so device GPU appearance and performance remain unverified.
+
+Deployment uses the existing `afterzone-web` branch and Railway service. Prior authorization covers updates and the supplied models on the public GitHub repository. No reset of shelter storage is performed.

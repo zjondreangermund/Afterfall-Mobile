@@ -24,50 +24,50 @@
     "source": "Meshy_AI_Jungle_Stone_Arch_20261213_generate.glb",
     "sha256": "d94b1be82c1d25de9cd48e9056b857c141b11e943a6aef721f737cd8caebfddb",
     "sourceBytes": 9882116,
-    "triangles": 36000,
+    "triangles": 110000,
     "sourceTriangles": 549356,
     "palette": "stone",
-    "webBytes": 1005668
+    "webBytes": 591840
   },
   {
     "id": "research-facility",
     "source": "Meshy_AI_Overgrown_Research_Facility_20261213_generate.glb",
     "sha256": "3a8b174126e34b6196c63b507281a5834edd43911fcc5b9cdad69a404f03eede",
     "sourceBytes": 20030488,
-    "triangles": 60000,
+    "triangles": 180000,
     "sourceTriangles": 1114404,
     "palette": "facility",
-    "webBytes": 1706744
+    "webBytes": 981992
   },
   {
     "id": "ancient-sentinel",
     "source": "Meshy_AI_Ancient_Jungle_Sentinel_20261213_generate.glb",
     "sha256": "84405d6083a7d4c2b3dd4bf53358b2250daa245cd6737c921f3db03ff94573e4",
     "sourceBytes": 32969072,
-    "triangles": 55000,
+    "triangles": 119998,
     "sourceTriangles": 1837830,
     "palette": "tree",
-    "webBytes": 1508064
+    "webBytes": 604168
   },
   {
     "id": "muddy-trail",
     "source": "Meshy_AI_Muddy_Jungle_Trail_20261213_generate.glb",
     "sha256": "f051f1aebf7c538747616858038e20fafcb4f18459bf8338ab7eb957b01d66fb",
     "sourceBytes": 8062316,
-    "triangles": 31998,
+    "triangles": 80000,
     "sourceTriangles": 448348,
     "palette": "trail",
-    "webBytes": 831000
+    "webBytes": 415476
   },
   {
     "id": "ironclad-arachnid",
     "source": "Meshy_AI_Ironclad_Arachnid_20261213_generate.glb",
     "sha256": "495ac9558e9fd22dd7a1e9616618df38d22b72140919af8f14d84ec286c12fd1",
     "sourceBytes": 5467696,
-    "triangles": 26000,
+    "triangles": 50000,
     "sourceTriangles": 303952,
     "palette": "robot",
-    "webBytes": 672388
+    "webBytes": 264356
   },
   {
     "id": "iron-wasp-gunship",
