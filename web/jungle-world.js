@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {makeVisibility,instanceEntries,compactInstances} from './scenery-visibility.js?v=10';
 export function buildJungle(scene,J,templates={}){
  let seed=41231;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
  const group=new T.Group();scene.add(group);
@@ -38,12 +39,19 @@ export function buildJungle(scene,J,templates={}){
  const beacon=new T.Mesh(new T.CylinderGeometry(.035,.13,5,12),new T.MeshBasicMaterial({color:0x69ff9c,transparent:true,opacity:.55,depthWrite:false}));beacon.position.set(J.exit.x,2.5,J.exit.z);group.add(beacon);
  for(let i=0;i<3;i++){const a=i*2.094;place('beam',box,metal,J.exit.x+Math.sin(a)*2.5,.43,J.exit.z+Math.cos(a)*2.5,.20,.86,.20);place('moss',sphere,moss,J.exit.x+Math.sin(a)*2.5,.88,J.exit.z+Math.cos(a)*2.5,.18,.1,.18);}
  for(const [name,b] of batches){const im=new T.InstancedMesh(b.g,b.m,b.items.length);b.items.forEach((v,i)=>{im.setMatrixAt(i,v.matrix);if(v.color!==null&&v.color!==undefined)im.setColorAt(i,new T.Color(v.color));});im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;im.computeBoundingSphere();im.castShadow=!['fern','shade','moss'].includes(name);im.receiveShadow=true;group.add(im);}
+ const propBatches=group.children.filter(o=>o.isInstancedMesh).map(instanceEntries);
  const treeBatches=[];
  for(const [level,root] of Object.entries(templates)){
-  root.updateMatrixWorld(true);root.traverse(part=>{if(!part.isMesh)return;const im=new T.InstancedMesh(part.geometry,part.material,detailedTrees.length);im.castShadow=level==='mid';im.receiveShadow=true;im.frustumCulled=false;group.add(im);treeBatches.push({level,im,partMatrix:part.matrixWorld.clone()});});
+  root.updateMatrixWorld(true);root.traverse(part=>{if(!part.isMesh)return;const im=new T.InstancedMesh(part.geometry,part.material,detailedTrees.length);im.castShadow=level==='mid';im.receiveShadow=true;group.add(im);
+   detailedTrees.forEach((t,i)=>{obj.position.set(t.x,-.05,t.z);obj.rotation.set(0,t.angle,0);const s=t.h/10;obj.scale.set(s*(.88+(i%3)*.06),s,s*(.88+(i%3)*.06));obj.updateMatrix();matrix.multiplyMatrices(obj.matrix,part.matrixWorld);im.setMatrixAt(i,matrix);});
+   const record=instanceEntries(im);treeBatches.push({...record,level});if(level==='far'){im.count=0;im.visible=false;}});
  }
- let lastTreeX=Infinity,lastTreeZ=Infinity;
+ const view=makeVisibility();let nearIds=new Set();
  return {update(time,camera){beacon.material.opacity=.43+.12*Math.sin(time*2.1);
-  if(camera&&Math.hypot(camera.x-lastTreeX,camera.z-lastTreeZ)>2){lastTreeX=camera.x;lastTreeZ=camera.z;for(const batch of treeBatches){detailedTrees.forEach((t,i)=>{const d=Math.hypot(camera.x-t.x,camera.z-t.z),visible=batch.level==='mid'?d<22:d>=22&&d<83;obj.position.set(t.x,-.05,t.z);obj.rotation.set(0,t.angle,0);const s=visible?t.h/10:0;obj.scale.set(s*(.88+(i%3)*.06),s,s*(.88+(i%3)*.06));obj.updateMatrix();matrix.multiplyMatrices(obj.matrix,batch.partMatrix);batch.im.setMatrixAt(i,matrix);});batch.im.instanceMatrix.needsUpdate=true;}}
- }};
+  if(!camera||!view.refresh(camera,time))return;
+  // Hysteresis keeps a tree in the same level while the camera hovers at 22 m.
+  const nextNear=new Set();for(let i=0;i<detailedTrees.length;i++){const t=detailedTrees[i],d=Math.hypot(camera.position.x-t.x,camera.position.z-t.z);if(d<(nearIds.has(i)?24:21))nextNear.add(i);}nearIds=nextNear;
+  for(const b of treeBatches)compactInstances(b,(e,i)=>view.frustum.intersectsSphere(e.sphere)&&(b.level==='mid'?nearIds.has(i):!nearIds.has(i)));
+  for(const b of propBatches)compactInstances(b,e=>view.frustum.intersectsSphere(e.sphere));
+ },diagnostics(){const tris=b=>(b.mesh.geometry.index?.count||b.mesh.geometry.attributes.position.count)/3;return {trees:detailedTrees.length,near:treeBatches.filter(b=>b.level==='mid').reduce((n,b)=>n+b.mesh.count,0),far:treeBatches.filter(b=>b.level==='far').reduce((n,b)=>n+b.mesh.count,0),treeTriangles:treeBatches.reduce((n,b)=>n+tris(b)*b.mesh.count,0),previousTreeTriangles:treeBatches.reduce((n,b)=>n+tris(b)*b.entries.length,0),propInstances:propBatches.reduce((n,b)=>n+b.mesh.count,0),previousPropInstances:propBatches.reduce((n,b)=>n+b.entries.length,0)};}};
 }
