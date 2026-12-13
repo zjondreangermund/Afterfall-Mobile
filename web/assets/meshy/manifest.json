@@ -4,20 +4,20 @@
     "source": "Meshy_AI_Frontier_Operative_20261213_generate.glb",
     "sha256": "b1106907f638f07e36384db0820cb675fb81e82323283d5405b824e0cd5ca3dc",
     "sourceBytes": 2688796,
-    "triangles": 24000,
+    "triangles": 60000,
     "sourceTriangles": 149362,
     "palette": "character",
-    "webBytes": 579600
+    "webBytes": 288484
   },
   {
     "id": "rugged-vanguard",
     "source": "Meshy_AI_Rugged_Vanguard_20261213_generate.glb",
     "sha256": "8c2d4d8a73030de9bde5b1bce758b5a1a00cb730b0fe688132d2c607adb136f7",
     "sourceBytes": 2865188,
-    "triangles": 24000,
+    "triangles": 60000,
     "sourceTriangles": 159172,
     "palette": "character",
-    "webBytes": 592112
+    "webBytes": 293012
   },
   {
     "id": "jungle-stone-arch",

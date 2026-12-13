@@ -1,11 +1,11 @@
 import * as THREE from 'three';
-import {makeCameraCollision} from './camera-collision.js?v=8';
+import {makeCameraCollision} from './camera-collision.js?v=9';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {buildJungle} from './jungle-world.js?v=8';
-import {makeMeshyActor,characterSource} from './meshy-rig.js?v=8';
-import {makeArachnid,arachnidSource} from './arachnid-rig.js?v=8';
-import {prepareSurface} from './surface-detail.js?v=8';
+import {buildJungle} from './jungle-world.js?v=9';
+import {makeMeshyActor,characterSource} from './meshy-rig.js?v=9';
+import {makeArachnid,arachnidSource} from './arachnid-rig.js?v=9';
+import {prepareSurface} from './surface-detail.js?v=9';
 const catalog={
  'frontier-operative':[1.85,'height'],'rugged-vanguard':[1.85,'height'],
  'ironclad-arachnid':[1.9,'width'],'iron-wasp-gunship':[1.8,'width'],
@@ -23,7 +23,7 @@ async function init(){
  scene.add(new THREE.HemisphereLight(0xcde5ec,0x2b241a,1.0));const sun=new THREE.DirectionalLight(0xffe5b5,3.0);sun.position.set(-35,60,30);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-70,right:70,top:70,bottom:-70,near:1,far:150});sun.shadow.normalBias=.025;sun.shadow.bias=-.00015;scene.add(sun,sun.target);const fill=new THREE.DirectionalLight(0xb4d2ed,.6);fill.position.set(20,15,-25);scene.add(fill);
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),models=new Map(),pools=new Map(),counts=new Map();let jungle;
  let loaded=0;
- async function load(id){const [size,mode]=catalog[id],g=await loader.loadAsync('/assets/meshy/'+id+'.glb'),root=g.scene;
+ async function load(id){const [size,mode]=catalog[id],g=await loader.loadAsync('/assets/meshy/'+id+'.glb?v=9'),root=g.scene;
   // Carbine was generated sideways; its barrel points along local -X.
   if(id==='iron-viper-carbine')root.rotation.y=Math.PI/2;if(id==='9mm-pistol')root.rotation.y=Math.PI;
   root.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(root),dim=b.getSize(new THREE.Vector3()),center=b.getCenter(new THREE.Vector3()),scale=size/(mode==='height'?dim.y:Math.max(dim.x,dim.z));if(!Number.isFinite(scale))throw Error(id+': invalid dimensions');
@@ -52,7 +52,7 @@ async function init(){
  }
  const cameraResolve=makeCameraCollision(staticModels);
  const api={ready:true,detailed:true,custom:true,assets:Object.keys(catalog).filter(id=>!id.startsWith('jungle-tree-')),setLoadout,cameraResolve,
- begin(eye,target,aspect,clock,walking,phase,running,state={}){const stamp=performance.now();frameMs=frameMs*.9+(stamp-lastFrameStamp)*.1;lastFrameStamp=stamp;if(stamp-lastStatsStamp>1000){lastStatsStamp=stamp;document.getElementById('visualStatus').textContent='v0.8 • '+Math.round(1000/Math.max(1,frameMs))+' FPS';}pose=state;counts.clear();if(!shadowBaked){renderer.shadowMap.needsUpdate=true;shadowBaked=true;}now=clock;dt=Math.max(0,Math.min(.05,now-last));last=now;camera.position.set(...eye);camera.lookAt(...target);camera.aspect=aspect;camera.fov=THREE.MathUtils.damp(camera.fov,state.aiming?(aspect<.8?58:52):(aspect<.8?70:60),12,dt);camera.updateProjectionMatrix();const w=base.clientWidth,h=base.clientHeight;if(w!==w0||h!==h0){w0=w;h0=h;renderer.setSize(w,h,false);}},
+ begin(eye,target,aspect,clock,walking,phase,running,state={}){const stamp=performance.now();frameMs=frameMs*.9+(stamp-lastFrameStamp)*.1;lastFrameStamp=stamp;if(stamp-lastStatsStamp>1000){lastStatsStamp=stamp;document.getElementById('visualStatus').textContent='v0.9 • '+Math.round(1000/Math.max(1,frameMs))+' FPS';}pose=state;counts.clear();if(!shadowBaked){renderer.shadowMap.needsUpdate=true;shadowBaked=true;}now=clock;dt=Math.max(0,Math.min(.05,now-last));last=now;camera.position.set(...eye);camera.lookAt(...target);camera.aspect=aspect;camera.fov=THREE.MathUtils.damp(camera.fov,state.aiming?(aspect<.8?58:52):(aspect<.8?70:60),12,dt);camera.updateProjectionMatrix();const w=base.clientWidth,h=base.clientHeight;if(w!==w0||h!==h0){w0=w;h0=h;renderer.setSize(w,h,false);}},
  draw(key,x,y,z,sx,sy,sz,yaw,tint,state){if(key==='ranger_leg'||key==='ranger_carbine')return;let pool=pools.get(key);if(!pool)pools.set(key,pool=[]);const idx=counts.get(key)||0;counts.set(key,idx+1);let i=pool[idx];if(!i){i=instance(key);if(!i)return;pool[idx]=i;}const o=i.obj;o.visible=true;o.position.set(x,y,z);o.rotation.set(0,yaw,0);o.scale.set(sx,sy,sz);if(i.shadow){i.shadow.visible=true;i.shadow.position.set(x,.029,z);i.shadow.scale.set(arachnidSize(key)*(1+y*.2),arachnidSize(key)*.72*(1+y*.2),1);i.shadow.material.opacity=Math.max(.08,1-y*.35);}
  if(i.rig)i.rig.update(key==='ranger_body'?pose:{walking:true,sprinting:false,aiming:true,pitch:0},dt);
  if(key==='wasp'){o.rotation.z=Math.sin(now*2+idx)*.06;}
@@ -62,7 +62,7 @@ async function init(){
  end(){for(const [key,pool] of pools){const count=counts.get(key)||0;for(let i=count;i<pool.length;i++){pool[i].obj.visible=false;if(pool[i].shadow)pool[i].shadow.visible=false;}}jungle.update(now,camera.position);renderer.render(scene,camera);},
  diagnostics(){return {loaded:models.size-2,fps:Math.round(1000/Math.max(1,frameMs)),character:char,weapon,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,staticModels:staticModels.length};}
  };
- setLoadout(document.getElementById('characterSelect')?.value,document.getElementById('weaponSelect')?.value);window.AZ3D=api;status('v0.8 • articulated enemies • detailed jungle');const start=document.getElementById('start');if(start){start.disabled=false;start.textContent='DEPLOY INTO VERDANT PASS';}
+ setLoadout(document.getElementById('characterSelect')?.value,document.getElementById('weaponSelect')?.value);window.AZ3D=api;status('v0.9 • articulated enemies • detailed jungle');const start=document.getElementById('start');if(start){start.disabled=false;start.textContent='DEPLOY INTO VERDANT PASS';}
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();api.ready=false;canvas.style.display='none';status('Graphics interrupted • refresh to reload the world');});
 }
 init().catch(e=>{console.error('AFTERZONE 3D',e);status('Models could not load: '+e.message);const b=document.getElementById('start');if(b){b.disabled=false;b.textContent='RETRY LOADING';b.onclick=()=>location.reload();}});

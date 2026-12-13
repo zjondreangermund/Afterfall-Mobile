@@ -6,3 +6,7 @@ All six committed GLBs are CC0 by Quaternius. Models sourced via https://github.
 The ten models under `meshy/` were supplied by the project owner in this chat. Nine Meshy exports contained geometry without materials, textures, skinning or animation. Their vertex colours were baked for this playtest; the characters use a procedural skeleton and IK. These are prototype materials and procedural poses. The 9mm retains its supplied textures; the presentation plane was removed and emissive brightness was corrected. Source names and SHA-256 hashes are recorded in `meshy/manifest.json`. No third-party licensing claim is made for user-supplied files.
 
 These files are served directly by the game. Startup no longer fetches a character from another website. The earlier six Quaternius assets remain in the repository; the crate is still used for loot.
+
+## Verdant Pass v0.9
+
+Character front/back previews are rendered from the owner's supplied meshes. The character geometry retains 60,000 triangles each with smooth normals; colours remain prototype vertex colours because no texture maps were supplied. Recorded weapon effects and CC0 source credits are documented in [audio/CREDITS.md](audio/CREDITS.md).

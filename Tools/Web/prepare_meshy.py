@@ -4,7 +4,7 @@ The source uploads are retained unchanged; output paths are repo relative.
 """
 import bpy, numpy as np, os, sys, json, hashlib
 src=os.path.abspath(sys.argv[sys.argv.index('--')+1]);out=os.path.abspath('web/assets/meshy');os.makedirs(out,exist_ok=True)
-items=[('Frontier_Operative','frontier-operative',24000,'character'),('Rugged_Vanguard','rugged-vanguard',24000,'character'),('Jungle_Stone_Arch','jungle-stone-arch',110000,'stone'),('Overgrown_Research_Facility','research-facility',180000,'facility'),('Ancient_Jungle_Sentinel','ancient-sentinel',120000,'tree'),('Muddy_Jungle_Trail','muddy-trail',80000,'trail'),('Ironclad_Arachnid','ironclad-arachnid',50000,'robot'),('Iron_Wasp_Gunship','iron-wasp-gunship',30000,'drone'),('Iron_Viper_Carbine','iron-viper-carbine',15000,'weapon')]
+items=[('Frontier_Operative','frontier-operative',60000,'character'),('Rugged_Vanguard','rugged-vanguard',60000,'character'),('Jungle_Stone_Arch','jungle-stone-arch',110000,'stone'),('Overgrown_Research_Facility','research-facility',180000,'facility'),('Ancient_Jungle_Sentinel','ancient-sentinel',120000,'tree'),('Muddy_Jungle_Trail','muddy-trail',80000,'trail'),('Ironclad_Arachnid','ironclad-arachnid',50000,'robot'),('Iron_Wasp_Gunship','iron-wasp-gunship',30000,'drone'),('Iron_Viper_Carbine','iron-viper-carbine',15000,'weapon')]
 def rgb(h):return np.array([int(h[i:i+2],16)/255 for i in (0,2,4)])**2.2
 report=[]
 if '--environment-only' in sys.argv:items=[i for i in items if i[3] in ('stone','facility','tree','trail','robot')]
@@ -22,7 +22,7 @@ for key,slug,target,kind in items:
  c=np.tile(rgb('666b60'),(n,1));metal=.0;rough=.88
  def paint(mask,color):c[mask]=rgb(color)
  if kind=='character':
-  c[:]=rgb('586342' if slug=='rugged-vanguard' else '384e56');paint(y<.16,'292d2b');paint((y>.16)&(y<.49),'626448' if slug=='rugged-vanguard' else '4b5050');paint((y>.5)&(y<.80)&(abs(x-.5)<.25),'62543b' if slug=='rugged-vanguard' else '26383b');paint((y>.845)&(y<.94)&(abs(x-.5)<.15)&(z<.40),'b18062');paint((y>.80)&(y<.845)&(abs(x-.5)<.075)&(z<.35),'b18062');paint((y>.93)&(abs(x-.5)<.16),'45372b');paint((y>.39)&(y<.58)&(abs(x-.5)>.32),'33332b');paint((y>.46)&(y<.50),'39362c');rough=.82
+  c[:]=rgb('586342' if slug=='rugged-vanguard' else '384e56');paint(y<.16,'292d2b');paint((y>.16)&(y<.49),'626448' if slug=='rugged-vanguard' else '4b5050');paint((y>.5)&(y<.80)&(abs(x-.5)<.25),'62543b' if slug=='rugged-vanguard' else '26383b');paint((y>.845)&(y<.94)&(abs(x-.5)<.15)&(z<.40),'b18062');paint((y>.80)&(y<.845)&(abs(x-.5)<.075)&(z<.35),'b18062');paint((y>.93)&(abs(x-.5)<.16),'45372b');paint((y>.39)&(y<.58)&(abs(x-.5)>.32),'33332b');paint((y>.46)&(y<.50),'39362c');paint((y>.46)&(y<.83)&(z>.68)&(abs(x-.5)<.27),'776343' if slug=='rugged-vanguard' else '725b43');rough=.82
  elif kind=='tree':
   c[:]=rgb('65503b');paint(y>.57,'335936');paint((y>.59)&(up>.28),'56753c');paint((y>.45)&(y<.61)&(up>.65),'475c31');paint((y<.13)&(up>.35),'4c6134')
  elif kind in ('stone','facility'):

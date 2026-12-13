@@ -1,0 +1,38 @@
+[
+  {
+    "file": "pistol-shot-1.mp3",
+    "duration": 0.85,
+    "bytes": 11015,
+    "sha256": "1d2ad1ca97f8c910129631412728bff6a21c793bff1368326fe988db577afb9a"
+  },
+  {
+    "file": "pistol-shot-2.mp3",
+    "duration": 0.85,
+    "bytes": 11015,
+    "sha256": "f835a0316bd048944dfd7b9ee229582f95d1784de69d32e14ff8a72a560681ad"
+  },
+  {
+    "file": "rifle-shot-1.mp3",
+    "duration": 0.454,
+    "bytes": 6313,
+    "sha256": "d09f2ec470caae995ccde4921c7bc5cef724018968ed3ee014ea9329644e23a0"
+  },
+  {
+    "file": "rifle-shot-2.mp3",
+    "duration": 0.554,
+    "bytes": 7567,
+    "sha256": "4dcdabc2807d9fb90eb450ee32982a07ebe3fa67cff64ba6e959422b8c22029f"
+  },
+  {
+    "file": "pistol-reload.mp3",
+    "duration": 1.35,
+    "bytes": 16971,
+    "sha256": "0bc2263546a739ac12c84b5b45c8632415e9ea93b82885bc707ea6ac409ed691"
+  },
+  {
+    "file": "rifle-reload.mp3",
+    "duration": 1.35,
+    "bytes": 16971,
+    "sha256": "ceb32e44a32ba93ad64aea1b118e2f1208d0365d6f555f013ef6a1539fd4536b"
+  }
+]
