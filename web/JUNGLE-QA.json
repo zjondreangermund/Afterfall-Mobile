@@ -1,0 +1,15 @@
+{
+  "map": "Verdant Pass",
+  "extent_m": [
+    90,
+    90
+  ],
+  "trees": 105,
+  "rocks": 37,
+  "plants": 320,
+  "loot": 12,
+  "enemies": 6,
+  "reachable_grid_cells": 7248,
+  "extraction_reachable": true,
+  "all_loot_reachable": true
+}
