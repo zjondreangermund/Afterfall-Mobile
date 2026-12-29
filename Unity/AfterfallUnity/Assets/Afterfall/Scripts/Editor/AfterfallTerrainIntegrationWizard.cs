@@ -1,6 +1,5 @@
 #if UNITY_EDITOR
 using System;
-using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -71,7 +70,7 @@ namespace Afterfall.Editor
 
         private static void CreateSceneCopy(string sourcePath)
         {
-            if (string.IsNullOrEmpty(sourcePath) || !File.Exists(sourcePath))
+            if (string.IsNullOrEmpty(sourcePath) || AssetDatabase.LoadAssetAtPath<SceneAsset>(sourcePath) == null)
             {
                 EditorUtility.DisplayDialog("Afterfall Terrain", "The selected source scene could not be found.", "OK");
                 return;
